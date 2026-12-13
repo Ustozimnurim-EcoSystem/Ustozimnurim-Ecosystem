@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { PastkiMenyu } from "@/components/layout/pastki-menyu";
 import { Footer } from "@/components/layout/footer";
 import { HarakatSozlamasi } from "@/components/ui/harakat";
+import { GoogleOneTap } from "@/components/auth/google-one-tap";
 import { AiMentorWidget } from "@/components/ai/ai-mentor-widget";
 import { joriyProfil } from "@/lib/auth";
 import { oqilmaganSoni } from "@/lib/data/bildirishnomalar";
@@ -109,6 +110,7 @@ export default async function RootLayout({
         <Footer yashirinTelefonda={Boolean(profil)} />
         {profil ? <PastkiMenyu /> : null}
         <AiMentorWidget />
+        {profil ? null : <GoogleOneTap />}
       </body>
     </html>
   );
