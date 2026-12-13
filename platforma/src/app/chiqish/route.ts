@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
   if (supabase) {
     await supabase.auth.signOut();
   }
-  const javob = NextResponse.redirect(new URL("/kirish", request.url), { status: 303 });
+  const javob = NextResponse.redirect(new URL("/kirish?chiqdi=1", request.url), { status: 303 });
   javob.cookies.delete("pt");
   return javob;
 }
