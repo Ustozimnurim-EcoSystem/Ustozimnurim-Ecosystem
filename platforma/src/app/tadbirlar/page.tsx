@@ -7,11 +7,14 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Container } from "@/components/ui/primitives";
 import { tadbirlarRoyxati, type Tadbir } from "@/lib/data/tadbirlar";
 import { otganmi, tadbirSanasi } from "@/lib/sana";
+import { sahifaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Tadbirlar",
-  description: "UstozimNurim tadbirlari: uchrashuvlar, master-klasslar va hamjamiyat yig‘inlari.",
-};
+export const metadata: Metadata = sahifaMeta({
+  sarlavha: "Tadbirlar",
+  tavsif:
+    "UstozimNurim tadbirlari: uchrashuvlar, master-klasslar va hamjamiyat yig‘inlari.",
+  yol: "/tadbirlar",
+});
 
 function Royxat({ tadbirlar }: { tadbirlar: Tadbir[] }) {
   return (

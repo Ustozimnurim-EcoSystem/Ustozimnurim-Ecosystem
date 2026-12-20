@@ -8,12 +8,14 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Container } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page-header";
 import { munozaralar } from "@/lib/data/hamjamiyat";
+import { sahifaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Hamjamiyat",
-  description:
+export const metadata: Metadata = sahifaMeta({
+  sarlavha: "Hamjamiyat",
+  tavsif:
     "Savol bering, javob oling, loyihangizni ulashing — UstozimNurim o‘quvchilari va ustozlari bilan birga.",
-};
+  yol: "/hamjamiyat",
+});
 
 function sanaMatni(iso: string) {
   return new Intl.DateTimeFormat("uz-UZ", {

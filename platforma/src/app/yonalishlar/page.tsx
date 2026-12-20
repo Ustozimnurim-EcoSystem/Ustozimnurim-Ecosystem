@@ -6,12 +6,14 @@ import { Container } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page-header";
 import { yonalishlarRoyxati } from "@/lib/data/yonalishlar";
 import { YonalishIkona } from "@/lib/yonalish-ikonalari";
+import { sahifaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Yo‘nalishlar",
-  description:
+export const metadata: Metadata = sahifaMeta({
+  sarlavha: "Yo‘nalishlar",
+  tavsif:
     "Frontend, backend, data science va UI/UX dizayn — o‘zingizga mos kasbiy yo‘nalishni tanlang.",
-};
+  yol: "/yonalishlar",
+});
 
 export default async function YonalishlarSahifasi() {
   const yonalishlar = await yonalishlarRoyxati();

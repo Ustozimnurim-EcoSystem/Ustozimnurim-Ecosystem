@@ -17,6 +17,7 @@ import { kursDarslari, yozilganmi } from "@/lib/data/darslar";
 import { Container } from "@/components/ui/primitives";
 import { kursRejasi, kursTopish } from "@/lib/data/kurslar";
 import { DARAJA_NOMI, DARS_TURI_NOMI, type DarsTuri } from "@/lib/turlar";
+import { SAYT_NOMI, SITE_URL, sahifaMeta, toliqManzil } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,11 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!kurs) return { title: "Kurs topilmadi" };
 
-  return {
-    title: kurs.nom,
-    description: kurs.qisqa_tavsif,
-    openGraph: { title: kurs.nom, description: kurs.qisqa_tavsif },
-  };
+  return sahifaMeta({
+    sarlavha: kurs.nom,
+    tavsif: kurs.qisqa_tavsif,
+    yol: `/kurslar/${kurs.slug}`,
+  });
 }
 
 const DARS_IKONASI: Record<DarsTuri, typeof PlayCircle> = {
@@ -57,8 +58,25 @@ export default async function KursSahifasi({ params }: Props) {
     : null;
   const soat = Math.round((kurs.davomiylik_daqiqa / 60) * 10) / 10;
 
+  const kursJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: kurs.nom,
+    description: kurs.qisqa_tavsif,
+    url: toliqManzil(`/kurslar/${kurs.slug}`),
+    inLanguage: "uz",
+    educationalLevel: DARAJA_NOMI[kurs.daraja],
+    isAccessibleForFree: !kurs.pro,
+    provider: { "@type": "Organization", name: SAYT_NOMI, url: SITE_URL },
+    ...(kurs.ustoz_ismi ? { instructor: { "@type": "Person", name: kurs.ustoz_ismi } } : {}),
+  };
+
   return (
     <Container className="py-10 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(kursJsonLd).replace(/</g, "\\u003c") }}
+      />
       <nav aria-label="Yo‘l" className="mb-6 text-sm text-fg-muted">
         <Link href="/kurslar" className="hover:text-gold-300">
           Kurslar

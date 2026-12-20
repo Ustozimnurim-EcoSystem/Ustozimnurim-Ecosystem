@@ -7,12 +7,14 @@ import { Container } from "@/components/ui/primitives";
 import { joriyProfil } from "@/lib/auth";
 import { lahzalarLentasi } from "@/lib/data/lahzalar-lenta";
 import { supabaseServer } from "@/lib/supabase/server";
+import { sahifaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Lahzalar",
-  description:
+export const metadata: Metadata = sahifaMeta({
+  sarlavha: "Lahzalar",
+  tavsif:
     "UstozimNurim hamjamiyatining ochiq lentasi: fikrlar, hikoyalar va rasmlar. Yozish uchun hech kimning tasdig‘i kerak emas.",
-};
+  yol: "/lahzalar",
+});
 
 type Props = { searchParams: Promise<{ tadbir?: string }> };
 

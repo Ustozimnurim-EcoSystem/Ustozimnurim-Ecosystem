@@ -63,8 +63,7 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    // Kirmagan mehmon uchun kirish nuqtasi — ro‘yxatdan o‘tish sahifasi.
-    if (yol === "/") return yonalt(new URL("/royxatdan-otish", request.url));
+    // Mehmon bosh sahifani (/) ochiq ko‘radi: u qidiruv tizimlarida indekslanishi kerak.
     if (himoyalangan) {
       const manzil = new URL("/kirish", request.url);
       manzil.searchParams.set("keyin", `${yol}${request.nextUrl.search}`);

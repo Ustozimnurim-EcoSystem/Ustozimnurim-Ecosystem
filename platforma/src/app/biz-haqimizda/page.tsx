@@ -3,12 +3,14 @@ import { Compass, Heart, Sparkles, Target, Users } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, SectionTitle } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page-header";
+import { sahifaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Biz haqimizda",
-  description:
+export const metadata: Metadata = sahifaMeta({
+  sarlavha: "Biz haqimizda",
+  tavsif:
     "UstozimNurim — o‘zbek tilidagi interaktiv dasturlash platformasi. Missiyamiz, qadriyatlarimiz va jamoamiz.",
-};
+  yol: "/biz-haqimizda",
+});
 
 /**
  * Sahifa matni — tasdiqlanishi kerak bo‘lgan qoralama.

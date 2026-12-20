@@ -6,6 +6,7 @@ import { RoyxatTugmasi } from "@/components/tadbirlar/royxat-tugmasi";
 import { Container } from "@/components/ui/primitives";
 import { menYozilganmi, qatnashchilarSoni, tadbirTopish } from "@/lib/data/tadbirlar";
 import { otganmi, tadbirSanasi } from "@/lib/sana";
+import { sahifaMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const tadbir = await tadbirTopish(slug);
   if (!tadbir) return { title: "Tadbir topilmadi" };
-  return { title: tadbir.nom, description: tadbir.tavsif.slice(0, 160) };
+  return sahifaMeta({ sarlavha: tadbir.nom, tavsif: tadbir.tavsif.slice(0, 160), yol: `/tadbirlar/${slug}` });
 }
 
 export default async function TadbirSahifasi({ params }: Props) {

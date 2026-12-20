@@ -5,12 +5,14 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Container } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page-header";
 import { notlar } from "@/lib/data/hamjamiyat";
+import { sahifaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Notlar",
-  description:
+export const metadata: Metadata = sahifaMeta({
+  sarlavha: "Notlar",
+  tavsif:
     "Foydali notalar, qo‘llanmalar va o‘quv materiallari — bir joyda, o‘zbek tilida.",
-};
+  yol: "/notlar",
+});
 
 export default async function NotlarSahifasi() {
   const royxat = await notlar();

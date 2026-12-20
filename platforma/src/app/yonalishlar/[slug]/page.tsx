@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/primitives";
 import { kurslarRoyxati } from "@/lib/data/kurslar";
 import { yonalishTopish } from "@/lib/data/yonalishlar";
 import { YonalishIkona } from "@/lib/yonalish-ikonalari";
+import { sahifaMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!yonalish) return { title: "Yo‘nalish topilmadi" };
 
-  return { title: yonalish.nom, description: yonalish.tavsif };
+  return sahifaMeta({ sarlavha: yonalish.nom, tavsif: yonalish.tavsif, yol: `/yonalishlar/${slug}` });
 }
 
 export default async function YonalishSahifasi({ params }: Props) {

@@ -5,12 +5,14 @@ import { Container } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page-header";
 import { kurslarRoyxati } from "@/lib/data/kurslar";
 import { yonalishlarRoyxati } from "@/lib/data/yonalishlar";
+import { sahifaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kurslar",
-  description:
+export const metadata: Metadata = sahifaMeta({
+  sarlavha: "Kurslar",
+  tavsif:
     "O‘zbek tilidagi dasturlash kurslari — frontend, backend, data science va UI/UX dizayn yo‘nalishlari bo‘yicha.",
-};
+  yol: "/kurslar",
+});
 
 export default async function KurslarSahifasi() {
   const [kurslar, yonalishlar] = await Promise.all([

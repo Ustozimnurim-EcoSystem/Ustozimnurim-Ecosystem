@@ -10,6 +10,7 @@ import { GoogleOneTap } from "@/components/auth/google-one-tap";
 import { AiMentorWidget } from "@/components/ai/ai-mentor-widget";
 import { joriyProfil } from "@/lib/auth";
 import { oqilmaganSoni } from "@/lib/data/bildirishnomalar";
+import { SAYT_NOMI, SITE_URL } from "@/lib/seo";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -23,7 +24,28 @@ const monoCode = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ustozimnurim.uz";
+
+/** Butun sayt uchun tuzilgan ma'lumot (JSON-LD): tashkilot va veb-sayt. */
+const saytJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SAYT_NOMI,
+      url: SITE_URL,
+      logo: `${SITE_URL}/brend/logo.png`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SAYT_NOMI,
+      url: SITE_URL,
+      inLanguage: "uz",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -89,6 +111,10 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: kirishScripti }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(saytJsonLd).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body className={`${nunito.variable} ${monoCode.variable} antialiased`}>
         <KirishAnimatsiyasi />

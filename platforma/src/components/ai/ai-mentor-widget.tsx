@@ -8,6 +8,8 @@ type MyChatBotOyna = {
   };
 };
 
+const WIDGET_ASOSI = "https://storage.googleapis.com/mychatbot-widget-assets/v1";
+
 /**
  * AI mentor — MyChatBot sayt widgeti.
  * Skript yuklangach pastki o‘ng burchakda suhbat tugmasi paydo bo‘ladi.
@@ -15,15 +17,24 @@ type MyChatBotOyna = {
 export function AiMentorWidget() {
   return (
     <>
-      <link
-        rel="stylesheet"
-        href="https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css"
-      />
       <div id="my-chat-widget-container" />
+      {/*
+        Widget (~570 KB) sahifa to‘liq yuklanib, brauzer bo‘shaganda yuklanadi
+        (lazyOnload) — preload qilinmaydi va asosiy kontentni sekinlashtirmaydi.
+        Uslublar fayli ham faqat shu paytda qo‘shiladi.
+      */}
       <Script
-        src="https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js"
-        strategy="afterInteractive"
+        id="mychatbot-widget"
+        src={`${WIDGET_ASOSI}/widget.js`}
+        strategy="lazyOnload"
         onLoad={() => {
+          if (!document.getElementById("mychatbot-uslub")) {
+            const uslub = document.createElement("link");
+            uslub.id = "mychatbot-uslub";
+            uslub.rel = "stylesheet";
+            uslub.href = `${WIDGET_ASOSI}/style.css`;
+            document.head.appendChild(uslub);
+          }
           const oyna = window as unknown as MyChatBotOyna;
           oyna.MyChatBot?.mount("#my-chat-widget-container", {
             account_id: "9754b595-8eb8-415c-9464-c52212deff6a",
