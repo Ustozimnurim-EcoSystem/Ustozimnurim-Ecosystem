@@ -17,6 +17,7 @@ export const FOOTER_HAVOLALAR = [
       { nom: "Yo‘nalishlar", href: "/yonalishlar" },
       { nom: "Interaktiv darslar", href: "/kurslar" },
       { nom: "Notlar", href: "/notlar" },
+      { nom: "Zakovat o‘yini", href: "https://zakovat.ustozimnurim.uz/" },
     ],
   },
   {
