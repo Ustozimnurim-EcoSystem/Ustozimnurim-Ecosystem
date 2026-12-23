@@ -54,9 +54,9 @@ export function AwakeningScene() {
 
           <div>
             <ScrollReveal
-              baseOpacity={0.14}
+              baseOpacity={0.4}
               baseRotation={0}
-              blurStrength={3}
+              blurStrength={2}
               highlightColor="#e5b454"
               wordAnimationEnd="bottom 58%"
               containerClassName="!my-0"

@@ -65,6 +65,7 @@ export function JourneyScene() {
 
       const nur = svg.querySelector<SVGPathElement>("[data-nur]")!;
       const uzunlik = nur.getTotalLength();
+      gsap.set("[data-yoritgich]", { autoAlpha: 1 });
       const tl = gsap
         .timeline({
           defaults: { ease: "none" },
@@ -128,7 +129,7 @@ export function JourneyScene() {
           <svg aria-hidden="true" fill="none" className="pointer-events-none absolute inset-0 size-full overflow-visible">
             <path stroke="rgb(255 255 255 / 0.09)" strokeWidth="1.5" strokeDasharray="2 8" strokeLinecap="round" />
             <path data-nur stroke="#e5b454" strokeWidth="2" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 6px #e5b454)" }} />
-            <circle data-yoritgich r="7" fill="#f9ecc9" style={{ filter: "drop-shadow(0 0 12px #e5b454)" }} />
+            <circle data-yoritgich className="invisible" r="7" fill="#f9ecc9" style={{ filter: "drop-shadow(0 0 12px #e5b454)" }} />
           </svg>
 
           <ol className="relative grid gap-16 lg:gap-28">

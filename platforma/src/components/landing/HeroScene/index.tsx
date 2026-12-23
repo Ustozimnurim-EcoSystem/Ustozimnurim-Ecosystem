@@ -44,7 +44,8 @@ export function HeroScene() {
     const kirish = gsap
       .timeline({ paused: true, defaults: { ease: EASE.nur, duration: DUR.asosiy } })
       .fromTo("[data-glow]", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 2.2, ease: "power2.out" }, 0)
-      .fromTo("[data-art]", { autoAlpha: 0, y: 60, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: DUR.sekin }, 0.15)
+      // Rasm yashirilmaydi (faqat siljiydi): u sahifaning eng katta elementi, erta chizilsa LCP tez bo‘ladi.
+      .fromTo("[data-art]", { y: 60, scale: 0.94 }, { y: 0, scale: 1, duration: DUR.sekin }, 0.15)
       .addLabel("savol", 0.45)
       .set("[data-title]", { autoAlpha: 1 }, "savol")
       .from(split.chars, { yPercent: 115, rotation: 6, duration: 1.1, ease: EASE.kino, stagger: STAGGER.harf }, "savol")
@@ -108,17 +109,16 @@ export function HeroScene() {
 
         <div
           data-art-qobiq
-          className="pointer-events-none absolute inset-x-0 top-[5.5rem] mx-auto w-[min(56vw,260px)] origin-[50%_70%] lg:inset-x-auto lg:bottom-[-4%] lg:right-[3vw] lg:top-auto lg:w-[min(38vw,600px)]"
+          className="pointer-events-none absolute inset-x-0 top-[5.5rem] mx-auto w-[min(44vw,230px)] origin-[50%_70%] lg:inset-x-auto lg:bottom-[-4%] lg:right-[3vw] lg:top-auto lg:w-[min(38vw,600px)]"
         >
           <Image
             data-art
-            data-intro
             src="/kino/nurlee.webp"
             alt="Nurlee qo‘lida nur taralayotgan ochiq kitobni ushlab turibdi"
             width={898}
             height={1280}
             preload
-            sizes="(min-width: 1024px) 38vw, 56vw"
+            sizes="(min-width: 1024px) 38vw, 44vw"
             className="h-auto w-full drop-shadow-[0_40px_80px_rgb(0_0_0/0.7)]"
           />
         </div>
@@ -143,7 +143,7 @@ export function HeroScene() {
               Bu savolga javobni hech kim sizning o‘rningizga bera olmaydi. Lekin uni izlashda yolg‘iz
               qolmaysiz.
             </p>
-            <div data-keyin data-intro className="mt-9 flex flex-wrap items-center gap-3">
+            <div data-keyin data-intro data-event="hero_cta_click" className="mt-9 flex flex-wrap items-center gap-3">
               <ButtonLink href="/royxatdan-otish" size="lg">
                 Yo‘lni boshlash
                 <ArrowRight className="size-4.5" aria-hidden="true" />

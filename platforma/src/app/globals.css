@@ -476,7 +476,7 @@ button:not(:disabled):active,
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 0.94;
-  font-size: clamp(3.1rem, 11.5vw, 10.5rem);
+  font-size: clamp(3.1rem, 10.2vw, 9.6rem);
   font-kerning: none;
 }
 .k-title {
@@ -616,6 +616,9 @@ html[data-intro-tur="zaryad"] #kirish-animatsiya { display: none; }
   position: absolute;
   inset: 0;
   background: url("/kino/mark3d.webp") var(--bp) / 900% 300% no-repeat;
+}
+@media (max-width: 767.98px) {
+  .z-mark > i { background-image: url("/kino/mark3d-m.webp"); }
 }
 .z-mark > .d { filter: grayscale(1) brightness(0.4) contrast(1.15); }
 .z-mark > .b { filter: brightness(0.6) saturate(1.15); clip-path: var(--cb); }

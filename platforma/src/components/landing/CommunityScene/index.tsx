@@ -84,7 +84,7 @@ export function CommunityScene({ statistika }: { statistika: LandingMalumoti["st
             />
           </div>
 
-          <ul className="mt-16 border-b border-black/10 lg:mt-24">
+          <ul data-event="community_cta_click" className="mt-16 border-b border-black/10 lg:mt-24">
             {MAKONLAR.map((m, i) => (
               <li key={m.href} data-qator>
                 <Link
@@ -108,7 +108,7 @@ export function CommunityScene({ statistika }: { statistika: LandingMalumoti["st
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div data-qator>
               <p className="k-eyebrow k-ink-mute">Telegramda ham birgamiz</p>
-              <ul className="mt-4 flex flex-wrap gap-2.5">
+              <ul data-event="community_cta_click" data-event-detail="telegram" className="mt-4 flex flex-wrap gap-2.5">
                 {KANALLAR.map((k) => (
                   <li key={k.href}>
                     <a

@@ -70,7 +70,7 @@ export function FinalCTA() {
           Ro‘yxatdan o‘tish bepul. Yo‘nalishni keyingi qadamda tanlaysiz va birinchi darsni ochasiz.
         </p>
 
-        <div data-kir className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+        <div data-kir data-event="registration_start" className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
           <StarBorder
             as={Link}
             href="/royxatdan-otish"

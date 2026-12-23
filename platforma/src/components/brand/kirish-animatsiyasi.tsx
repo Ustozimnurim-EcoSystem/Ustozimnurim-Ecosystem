@@ -91,7 +91,14 @@ export const kirishScripti = `
     var kamHarakat = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!korilgan && !kamHarakat) {
       document.documentElement.setAttribute("data-intro", "1");
-      if (location.pathname === "/") document.documentElement.setAttribute("data-intro-tur", "zaryad");
+      if (location.pathname === "/") {
+        document.documentElement.setAttribute("data-intro-tur", "zaryad");
+        // Loader belgisi faqat ko‘rsatiladigan holatda oldindan yuklanadi (keyingi tashriflarda yuklanmaydi).
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "image";
+        l.href = window.matchMedia("(max-width: 767.98px)").matches ? "/kino/mark3d-m.webp" : "/kino/mark3d.webp";
+        document.head.appendChild(l);
+      }
     }
   } catch (e) {}
 })();

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap/registerPlugins";
 import { useGSAPScope } from "@/hooks/useGSAPScope";
 import { PARDALAR } from "@/components/landing/content";
+import { track } from "@/lib/analytics";
 
 /**
  * Hikoya ipi: ekran chetidagi nur chizig‘i skroll bilan to‘ladi, yonida pardalar ro‘yxati.
@@ -42,6 +43,7 @@ export function ScrollProgress({ rootSelector }: { rootSelector: string }) {
         end: "bottom 50%",
         onToggle: (self) => {
           a.toggleAttribute("data-faol", self.isActive);
+          if (self.isActive) track("section_view", a.dataset.parda);
           if (self.isActive) a.setAttribute("aria-current", "true");
           else a.removeAttribute("aria-current");
         },

@@ -162,6 +162,8 @@ export function DiscoveryScene({ kurslar, bazaBor }: { kurslar: KursQisqa[]; baz
             <SpotlightCard
               key={y.kalit}
               data-panel
+              data-event="learning_path_select"
+              data-event-detail={y.kalit}
               spotlightColor="#e5b454"
               intensity={0.2}
               spotlightSize={320}

@@ -60,6 +60,10 @@ export default function HeroDust({ progress }: { progress: { current: number } }
     const parent = canvas?.parentElement;
     if (!canvas || !parent) return;
 
+    // WebGL bormi, avval alohida tekshiriladi: three o‘zi konsolga xato yozmasin.
+    const sinov = document.createElement("canvas");
+    if (!(sinov.getContext("webgl2") ?? sinov.getContext("webgl"))) return;
+
     let renderer: WebGLRenderer;
     try {
       renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" });

@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap/registerPlugins";
 
 const KALIT = "un-intro"; // logotip videosi bilan bitta kalit: sessiyada bitta kirish ko‘rsatiladi
-const DAVOMIYLIK = 3; // soniya, bosib turilmasa
+const DAVOMIYLIK = 2.2; // soniya, bosib turilmasa
 const clamp = gsap.utils.clamp;
 
 /**
