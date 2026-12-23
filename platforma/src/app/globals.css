@@ -445,3 +445,219 @@ button:not(:disabled):active,
     overflow-x: clip;
   }
 }
+
+/* ============================================================
+   Kinematik landing (bosh sahifa, mehmon uchun).
+   Ranglar brend palitrasidan: qora (ink), oltin (gold), fil suyagi (ivory).
+   `.light` mavzudagi matn qoidalari bu yerga tegmasligi uchun o‘z sinflari ishlatiladi.
+   ============================================================ */
+.kino {
+  --k-bg: var(--color-ink-950);
+  --k-gold: var(--color-gold-400);
+  --k-gold-hi: var(--color-gold-200);
+  --k-gold-lo: var(--color-gold-700);
+  --k-ivory: var(--color-ivory);
+  --k-mute: var(--color-muted);
+  --k-cream: #efe6d3;
+  position: relative;
+  margin-top: -4.5rem; /* navbar ostidan boshlanadi */
+  background: var(--k-bg);
+  color: var(--k-ivory);
+  overflow-x: clip;
+}
+.k-gold { color: var(--k-gold); }
+.k-gold-hi { color: var(--k-gold-hi); }
+.k-ivory { color: var(--k-ivory); }
+.k-mute { color: var(--k-mute); }
+.k-ink { color: #1b1410; }
+.k-ink-mute { color: #5d5141; }
+
+.k-display {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  font-size: clamp(3.1rem, 11.5vw, 10.5rem);
+  font-kerning: none;
+}
+.k-title {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-size: clamp(2.2rem, 6.2vw, 5.4rem);
+}
+.k-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.k-mask { display: block; overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.k-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--k-gold) 55%, transparent);
+}
+
+/* Birinchi ekran: JS tayyor bo‘lguncha matn miltillamasin (faqat harakat yoqilgan bo‘lsa). */
+.kino-anim [data-intro] { visibility: hidden; }
+
+.k-hero-glow {
+  position: absolute;
+  right: -12vw;
+  top: 8%;
+  width: min(92vw, 1100px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--k-gold) 34%, transparent),
+    color-mix(in srgb, var(--color-gold-600) 12%, transparent) 46%,
+    transparent 72%
+  );
+}
+.k-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 85% at 50% 40%, transparent 45%, rgb(0 0 0 / 0.72) 100%);
+}
+.k-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Qora fonda chizilgan sahna rasmlari chetidan fonga singib ketadi. */
+.k-plate {
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+}
+.k-seam {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--k-gold) 30%, var(--k-gold-hi) 50%, var(--k-gold) 70%, transparent);
+  transform-origin: 0 50%;
+}
+.k-cream-in {
+  background: linear-gradient(180deg, var(--k-bg) 0, #2a2118 18%, var(--k-cream) 46%, var(--k-cream) 100%);
+}
+.k-rays {
+  position: absolute;
+  /* Markazlash chekka qiymat bilan: GSAP aylantirganda CSS translate bekor bo‘ladi. */
+  left: -80vmax;
+  top: -80vmax;
+  width: 160vmax;
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0.5;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--k-gold) 13%, transparent) 0deg 3deg,
+    transparent 3deg 14deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, #000 0, transparent 62%);
+  mask-image: radial-gradient(closest-side, #000 0, transparent 62%);
+}
+.k-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.k-link:hover,
+.k-link:focus-visible { background-size: 100% 1px; }
+
+/* --- «Zaryad» loaderi (faqat landing). Belgi: Blender'da render qilingan 27 kadr, bitta sprite 9×3. --- */
+#zaryad {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(18px, 4vh, 40px);
+  padding-bottom: 6vh;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+html[data-intro="1"][data-intro-tur="zaryad"] #zaryad { display: grid; }
+html[data-intro-tur="zaryad"] #kirish-animatsiya { display: none; }
+.z-panel { position: absolute; top: 0; bottom: 0; width: 50.1%; background: #0e0f13; }
+.z-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(#f0d08a, #d6ac55);
+  box-shadow: 0 0 18px 2px rgb(240 208 138 / 0.7);
+  opacity: 0;
+}
+.z-panel.left-0::after { right: 0; }
+.z-panel.right-0::after { left: 0; }
+#zaryad[data-yorildi] .z-panel::after { opacity: 1; }
+.z-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(46% 50% at 50% 42%, rgb(214 172 85 / calc(0.06 + var(--p, 0) * 0.22)), transparent 72%);
+}
+.z-box {
+  --bw: clamp(130px, min(30vh, 46vw), 270px);
+  position: relative;
+  z-index: 1;
+  width: var(--bw);
+  margin: calc(var(--bw) * 0.12) 0 calc(var(--bw) * 0.17);
+}
+.z-mark { position: relative; width: 100%; aspect-ratio: 358 / 397; opacity: 0; will-change: transform; --bp: 0% 0%; }
+.z-mark > i {
+  position: absolute;
+  inset: 0;
+  background: url("/kino/mark3d.webp") var(--bp) / 900% 300% no-repeat;
+}
+.z-mark > .d { filter: grayscale(1) brightness(0.4) contrast(1.15); }
+.z-mark > .b { filter: brightness(0.6) saturate(1.15); clip-path: var(--cb); }
+.z-mark > .g { clip-path: var(--cf); }
+.z-arc {
+  --as: 1;
+  opacity: 0;
+  position: absolute;
+  left: -25%;
+  top: 50%;
+  margin-top: -75%;
+  width: 150%;
+  aspect-ratio: 1;
+  rotate: -90deg;
+  scale: var(--as);
+  overflow: visible;
+  pointer-events: none;
+}
+.z-arc circle { fill: none; stroke-width: 0.9; }
+.z-arc .bg { stroke: rgb(246 241 231 / 0.09); stroke-dasharray: 0.012 0.0213; }
+.z-arc .fg {
+  stroke: #d6ac55;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p, 0));
+  filter: drop-shadow(0 0 3px rgb(240 208 138 / 0.8));
+}
+.z-text { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; }
+.z-text b { font: 500 clamp(28px, 5vh, 46px) / 1 var(--font-mono); color: #f0d08a; font-variant-numeric: tabular-nums; }
+.z-text span { font-size: 14px; font-weight: 500; color: #9a9384; transition: color 0.3s; }
+#zaryad[data-ushlab] .z-text span { color: #f0d08a; }
+.z-line {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 1.5px);
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(#f0d08a, #fff6dd 50%, #d6ac55);
+  box-shadow: 0 0 22px 3px rgb(240 208 138 / 0.8);
+  visibility: hidden;
+  pointer-events: none;
+}
+#zaryad .kirish-otkazish { z-index: 3; }

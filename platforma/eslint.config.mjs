@@ -13,6 +13,15 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // React Bits komponentlari registry'dan (shadcn CLI) o‘zgarishsiz olingan. Ularni qo‘lda qayta
+  // yozsak, keyingi yangilanishda farq yo‘qoladi, shuning uchun ikki qoida faqat shu papkada o‘chirilgan.
+  {
+    files: ["src/components/react-bits/**"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
