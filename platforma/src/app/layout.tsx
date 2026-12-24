@@ -91,11 +91,11 @@ const themeScript = `
 (function(){
   try {
     var saved = localStorage.getItem("un-theme");
-    var theme = saved === "light" || saved === "dark" ? saved : "dark";
+    var theme = saved === "light" || saved === "dark" ? saved : "light";
     document.documentElement.classList.add(theme);
     document.documentElement.style.colorScheme = theme;
   } catch (e) {
-    document.documentElement.classList.add("dark");
+    document.documentElement.classList.add("light");
   }
 })();
 `;

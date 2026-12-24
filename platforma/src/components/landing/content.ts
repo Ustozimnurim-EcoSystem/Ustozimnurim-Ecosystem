@@ -2,14 +2,42 @@
  * Landing matnlari. Qoida: bu yerda platformada yo‘q narsa va’da qilinmaydi,
  * raqamlar esa faqat bazadan keladi (page.tsx).
  */
-export const PARDALAR = [
-  { id: "uygonish", nom: "Uyg‘onish" },
-  { id: "anglash", nom: "Anglash" },
-  { id: "kashfiyot", nom: "Kashfiyot" },
-  { id: "yol", nom: "Yo‘l" },
-  { id: "hamjamiyat", nom: "Hamjamiyat" },
-  { id: "ozgarish", nom: "O‘zgarish" },
-  { id: "taklif", nom: "Taklif" },
+export const QADRIYATLAR = ["Ona tilida", "Amaliyot ustuvor", "Birga o‘rganish", "Aniq yo‘l"] as const;
+
+/** Taqqoslash: chapda odatiy holat, o‘ngda platformada haqiqatan bor narsa. */
+export const FARQLAR = [
+  { mavzu: "Til", eski: "Darslar ingliz yoki rus tilida", yangi: "Hammasi o‘zbek tilida, sodda tushuntirilgan" },
+  { mavzu: "Amaliyot", eski: "Videoni tomosha qilib qolasiz", yangi: "Dars yonida kod maydoni: o‘zingiz yozasiz" },
+  { mavzu: "Yo‘l", eski: "Nimadan boshlashni o‘zingiz qidirasiz", yangi: "Yo‘nalish va darslar ketma-ket berilgan" },
+  { mavzu: "Hamrohlar", eski: "Savolingiz javobsiz qoladi", yangi: "Munozaralar, duel va Telegram hamjamiyati" },
+  { mavzu: "Natija", eski: "Tugatganingizni hech kim bilmaydi", yangi: "Tekshiruv kodi bor sertifikat" },
+] as const;
+
+export const SAVOLLAR = [
+  {
+    savol: "Oldin hech narsa bilmasam ham bo‘ladimi?",
+    javob: "Ha. Kurslar boshlang‘ich darajadan boshlanadi, oldindan bilim so‘ralmaydi.",
+  },
+  {
+    savol: "Dars qanday o‘tadi?",
+    javob: "Mavzu kichik darslarga bo‘lingan. Har darsning yonida kod maydoni bor: o‘qiysiz, shu zahoti o‘zingiz yozib ko‘rasiz va natijani sahifaning o‘zida ko‘rasiz.",
+  },
+  {
+    savol: "Kompyuterga biror dastur o‘rnatish kerakmi?",
+    javob: "Yo‘q. Dars ham, kod maydoni ham brauzerning o‘zida ochiladi.",
+  },
+  {
+    savol: "Sertifikat beriladimi?",
+    javob: "Kursning barcha darsini tugatsangiz, tekshiruv kodi bor sertifikat beriladi.",
+  },
+  {
+    savol: "Savolim bo‘lsa, kimdan so‘rayman?",
+    javob: "Platformadagi Munozaralar bo‘limida yoki Telegramdagi @ustozimnurimco suhbatida so‘raysiz.",
+  },
+  {
+    savol: "Qanday boshlayman?",
+    javob: "Ro‘yxatdan o‘tasiz, yo‘nalishni tanlaysiz va birinchi darsni ochasiz. Qolgani qadam-baqadam.",
+  },
 ] as const;
 
 export const SHUBHALAR = [

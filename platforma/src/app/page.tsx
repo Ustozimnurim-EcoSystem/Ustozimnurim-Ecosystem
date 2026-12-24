@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { KinematikLanding } from "@/components/landing/KinematikLanding";
+import { YorqinLanding } from "@/components/landing/YorqinLanding";
 import type { LandingMalumoti } from "@/components/landing/content";
 import { kurslarRoyxati } from "@/lib/data/kurslar";
 import { platformaStatistikasi } from "@/lib/data/statistika";
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Bosh sahifa: yetti pardali hikoya.
+ * Bosh sahifa: yorug‘, raqamlangan bo‘limli landing.
  * Raqamlar va kurs nomlari faqat bazadan olinadi. Baza ulanmagan yoki son nol bo‘lsa,
  * o‘sha ma’lumot umuman ko‘rsatilmaydi: o‘ylab topilgan statistika yo‘q.
  */
@@ -36,5 +36,5 @@ export default async function BoshSahifa() {
       : [],
   };
 
-  return <KinematikLanding malumot={malumot} />;
+  return <YorqinLanding malumot={malumot} />;
 }
