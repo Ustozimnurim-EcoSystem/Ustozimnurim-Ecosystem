@@ -11,23 +11,48 @@ console.log(salomlash("Nurim"));`;
 
 type Natija = { xato: boolean; qatorlar: string[] } | null;
 
-/** Namuna kod maydoni: mehmon yozgan kod brauzerning o‘zida ishlaydi, hech narsa serverga ketmaydi. */
+/** Qum qutisi sahifasi: kodni qabul qiladi, `console.log` chiqishini yig‘adi va natijani qaytaradi. */
+const QUTI =
+  "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'\">" +
+  "<script>addEventListener('message',function(e){var q=[];var c={log:function(){q.push([].slice.call(arguments).map(function(x){return typeof x==='string'?x:JSON.stringify(x)}).join(' '))}};" +
+  "try{new Function('console',String(e.data))(c);parent.postMessage({xato:false,qatorlar:q},'*')}catch(err){parent.postMessage({xato:true,qatorlar:[String(err&&err.message||err)]},'*')}})<\/script>";
+
+/** Namuna kod maydoni: mehmon yozgan kod brauzerda, ajratilgan qum qutisida ishlaydi; hech narsa serverga ketmaydi. */
 export function KodSinovi() {
   const [kod, setKod] = useState(BOSHLANGICH_KOD);
   const [natija, setNatija] = useState<Natija>(null);
 
+  /**
+   * Kod sahifaning o‘zida emas, alohida «qum qutisi» ichida ishlaydi: `sandbox="allow-scripts"` (same-origin yo‘q)
+   * bo‘lgani uchun u saytning cookie, saqlangan ma’lumot va DOM’iga yeta olmaydi, tarmoqqa ham chiqa olmaydi.
+   */
   function ishgaTushir() {
-    const qatorlar: string[] = [];
-    const soxtaConsole = {
-      log: (...a: unknown[]) =>
-        qatorlar.push(a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ")),
+    const ramka = document.createElement("iframe");
+    ramka.setAttribute("sandbox", "allow-scripts");
+    ramka.style.display = "none";
+    ramka.srcdoc = QUTI;
+
+    const tozalash = () => {
+      window.removeEventListener("message", qabul);
+      clearTimeout(muddat);
+      ramka.remove();
     };
-    try {
-      new Function("console", kod)(soxtaConsole);
-      setNatija({ xato: false, qatorlar: qatorlar.length ? qatorlar : ["(natija bo‘sh)"] });
-    } catch (e) {
-      setNatija({ xato: true, qatorlar: [e instanceof Error ? e.message : "Noma’lum xato"] });
-    }
+    const qabul = (e: MessageEvent) => {
+      if (e.source !== ramka.contentWindow) return;
+      const d = e.data as { xato?: unknown; qatorlar?: unknown };
+      if (typeof d?.xato !== "boolean" || !Array.isArray(d.qatorlar)) return;
+      const qatorlar = d.qatorlar.filter((q): q is string => typeof q === "string").slice(0, 50);
+      setNatija({ xato: d.xato, qatorlar: qatorlar.length ? qatorlar : ["(natija bo‘sh)"] });
+      tozalash();
+    };
+    const muddat = setTimeout(() => {
+      setNatija({ xato: true, qatorlar: ["Kod javob bermadi"] });
+      tozalash();
+    }, 3000);
+
+    window.addEventListener("message", qabul);
+    ramka.onload = () => ramka.contentWindow?.postMessage(kod, "*");
+    document.body.appendChild(ramka);
   }
 
   return (
