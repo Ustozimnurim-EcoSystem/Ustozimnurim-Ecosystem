@@ -20,6 +20,8 @@ export function KirishAnimatsiyasi() {
     const html = document.documentElement;
     const v = video.current;
     if (html.getAttribute("data-intro") !== "1" || !v) return;
+    // Bosh sahifada kirishni landingning o‘z loaderi (Zaryad) ko‘rsatadi: video bu yerda ishlamaydi.
+    if (html.getAttribute("data-intro-tur") === "zaryad") return;
 
     function yop() {
       if (yopilgan.current) return;
@@ -87,7 +89,17 @@ export const kirishScripti = `
   try {
     var korilgan = sessionStorage.getItem("${KALIT}");
     var kamHarakat = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!korilgan && !kamHarakat) document.documentElement.setAttribute("data-intro", "1");
+    if (!korilgan && !kamHarakat) {
+      document.documentElement.setAttribute("data-intro", "1");
+      if (location.pathname === "/") {
+        document.documentElement.setAttribute("data-intro-tur", "zaryad");
+        // Loader belgisi faqat ko‘rsatiladigan holatda oldindan yuklanadi (keyingi tashriflarda yuklanmaydi).
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "image";
+        l.href = window.matchMedia("(max-width: 767.98px)").matches ? "/kino/mark3d-m.webp" : "/kino/mark3d.webp";
+        document.head.appendChild(l);
+      }
+    }
   } catch (e) {}
 })();
 `;
